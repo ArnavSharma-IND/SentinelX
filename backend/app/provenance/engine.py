@@ -70,6 +70,7 @@ SYSTEM_GENERATED_FIELDS = {
 }
 
 APPLICATION_GENERATED_FIELDS = {
+    "status",
     "status_code",
     "method",
     "http_version",

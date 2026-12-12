@@ -21,7 +21,10 @@ from app.main import app  # noqa: E402
 
 @pytest.fixture(scope="module")
 def client():
+    from app.database.base import Base
     from app.database.session import engine
+    Base.metadata.drop_all(bind=engine)
+    Base.metadata.create_all(bind=engine)
     with TestClient(app) as c:
         yield c
     engine.dispose()
@@ -182,7 +185,7 @@ def test_full_research_and_security_workflow(client: TestClient):
 
     r_csv = client.get(f"/api/v1/experiments/{exp_id}/export", headers=headers)
     assert r_csv.status_code == 200
-    assert "attack_success_rate_pct" in r_csv.text
+    assert "malicious_attack_success_rate" in r_csv.text
 
     # 11. Overview stats & Audit logs
     r_ov = client.get("/api/v1/overview/stats", headers=headers)

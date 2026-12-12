@@ -23,7 +23,9 @@ from app.api.v1 import (
 from app.core.config import settings
 from app.core.logging import request_id_ctx, setup_logging
 from app.database.base import Base
-from app.database.session import engine
+from app.database.migrations import ensure_v24_schema
+from app.database.session import SessionLocal, engine
+from app.experiments.integrity import reconcile_pending_anchors
 import app.models  # noqa: F401
 
 setup_logging()
@@ -34,6 +36,9 @@ limiter = Limiter(key_func=get_remote_address, default_limits=["120/minute"])
 async def lifespan(_: FastAPI):
     settings.ensure_dirs()
     Base.metadata.create_all(bind=engine)
+    ensure_v24_schema(engine)
+    with SessionLocal() as db:
+        reconcile_pending_anchors(db)
     yield
 
 

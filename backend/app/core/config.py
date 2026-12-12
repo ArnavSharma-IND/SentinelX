@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     MODEL_DIR: str = "./data/models"
     FAISS_DIR: str = "./data/faiss"
     ARTIFACT_DIR: str = "./data/artifacts"
+    INTEGRITY_ANCHOR_PATH: str = "./data/integrity_anchors.jsonl"
+    SENTINELX_INTEGRITY_HMAC_KEY: str = "dev-only-sentinelx-integrity-hmac-key-replace-in-prod"
     MAX_UPLOAD_MB: int = 50
 
     LLM_PROVIDER: str = "offline"  # offline | gemini | openai_compatible
@@ -40,6 +42,7 @@ class Settings(BaseSettings):
     def ensure_dirs(self) -> None:
         for d in (self.STORAGE_DIR, self.MODEL_DIR, self.FAISS_DIR, self.ARTIFACT_DIR):
             Path(d).mkdir(parents=True, exist_ok=True)
+        Path(self.INTEGRITY_ANCHOR_PATH).parent.mkdir(parents=True, exist_ok=True)
 
 
 @lru_cache

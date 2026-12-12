@@ -1,3 +1,6 @@
+import hashlib
+from pathlib import Path
+import re
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import or_
@@ -7,7 +10,9 @@ from app.api.deps import get_current_user
 from app.database.session import get_db
 from app.dual_channel.processor import process_dual_channel
 from app.models.auth import User
-from app.models.ingestion import SecurityEvent
+from app.models.ingestion import DatasetVersion, SecurityEvent, SourceFile
+
+SHA256_HEX_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 
 router = APIRouter(prefix="/events", tags=["Events"])
 
@@ -59,6 +64,96 @@ def list_events(
             }
             for e in items
         ],
+    }
+
+
+@router.get("/integrity/verify")
+def verify_evidence_integrity(
+    dataset_id: Optional[str] = None,
+    limit: int = 100,
+    _: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> dict:
+    q = db.query(SecurityEvent)
+    if dataset_id:
+        q = q.filter(SecurityEvent.dataset_id == dataset_id)
+    events = q.order_by(SecurityEvent.created_at.desc()).limit(min(limit, 300)).all()
+
+    event_results = []
+    counts = {"verified": 0, "mismatch": 0, "malformed_hash": 0, "missing_hash": 0}
+    for e in events:
+        recomputed = hashlib.sha256((e.raw_payload or "").encode("utf-8", errors="replace")).hexdigest()
+        stored = e.integrity_hash or ""
+        if not stored.strip():
+            v_status = "missing_hash"
+        elif not SHA256_HEX_RE.match(stored):
+            v_status = "malformed_hash"
+        elif stored.lower() == recomputed:
+            v_status = "verified"
+        else:
+            v_status = "mismatch"
+        counts[v_status] += 1
+        event_results.append(
+            {
+                "event_id": e.id,
+                "dataset_id": e.dataset_id,
+                "event_type": e.event_type,
+                "stored_hash": stored,
+                "recomputed_hash": recomputed,
+                "verification_status": v_status,
+                "is_malformed": e.is_malformed,
+            }
+        )
+
+    sf_q = db.query(SourceFile)
+    dv_q = db.query(DatasetVersion)
+    if dataset_id:
+        sf_q = sf_q.filter(SourceFile.dataset_id == dataset_id)
+        dv_q = dv_q.filter(DatasetVersion.dataset_id == dataset_id)
+
+    file_checks = []
+    for sf in sf_q.all():
+        p = Path(sf.storage_path)
+        if not p.exists():
+            f_status = "missing_file"
+            recomputed_f = None
+        else:
+            recomputed_f = hashlib.sha256(p.read_bytes()).hexdigest()
+            f_status = "verified" if recomputed_f == sf.sha256_hash else "mismatch"
+        file_checks.append(
+            {
+                "source_file_id": sf.id,
+                "dataset_id": sf.dataset_id,
+                "filename": sf.filename,
+                "stored_hash": sf.sha256_hash,
+                "recomputed_hash": recomputed_f,
+                "status": f_status,
+            }
+        )
+
+    count_checks = []
+    for dv in dv_q.all():
+        actual_count = db.query(SecurityEvent).filter(SecurityEvent.dataset_id == dv.dataset_id).count()
+        count_checks.append(
+            {
+                "dataset_id": dv.dataset_id,
+                "version_tag": dv.version_tag,
+                "expected_count": dv.record_count,
+                "actual_count": actual_count,
+                "deletion_detected": actual_count < dv.record_count,
+            }
+        )
+
+    return {
+        "summary": {
+            "total_checked": len(event_results),
+            **counts,
+            "any_deletion_detected": any(c["deletion_detected"] for c in count_checks),
+            "trust_boundary_note": "SHA-256 recomputation detects raw_payload corruption or deletion against expected counts, but does not protect against an attacker with write access to both raw_payload and integrity_hash without an external trust anchor.",
+        },
+        "items": event_results,
+        "source_file_checks": file_checks,
+        "record_count_checks": count_checks,
     }
 
 

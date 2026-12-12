@@ -1,72 +1,18 @@
-# SentinelX System Architecture
+# SentinelX Architecture
 
-## 1. Architectural Principles
+## 1. Backend Architecture (`backend/app/`)
+- **Entry Point (`app/main.py`):** Initializes FastAPI, CORS middleware, and `/api/v1` routers.
+- **API Layer (`app/api/v1/`):** `auth`, `overview`, `datasets`, `ingestion`, `events`, `provenance`, `detection`, `correlation`, `investigations`, `adversarial`, `experiments`, and `health`.
+- **Core Engines:**
+  - `ingestion/parsers.py`: Parses CSV, JSON, JSONL, Syslog, Apache/Nginx, and plaintext logs into `SecurityEvent` rows while preserving raw payloads.
+  - `provenance/engine.py` & `dual_channel/processor.py`: Classifies fields into trusted Channel A telemetry vs. untrusted Channel B text and scores injection contamination.
+  - `detection/ml_engine.py`, `unsw_adapter.py`, `unsw_adapter_v13.py`: Trains and executes anomaly/classification models (`RandomForestClassifier`, `IsolationForest`, `OneClassSVM`, `Nystroem_SGDOneClassSVM`) on Channel A features only.
+  - `correlation/graph_engine.py`: Builds shared-IP and temporal correlation edges (explicitly labeled as non-causal indicators).
+  - `investigation/rag.py` & `llm_provider.py`: Provenance-constrained retrieval (`ProvenanceConstrainedRAG` with FAISS) and explicit provider abstraction (`offline`, `gemini`, `openai_compatible`).
+  - `verification/verifier.py` & `verifier_v2.py`: Deterministic claim extraction, assertion checking, and conflict abstention.
+  - `experiments/runner.py`, `metrics.py`, `audit.py`, `integrity.py`: Executes `B1–B4` and `P1` evaluations, computes `v2.4` metrics, builds Merkle trees, signs external anchors, and performs version-aware (`v2.4`/`v2.5`) independent audits.
 
-SentinelX is a **provenance-aware dual-channel AI framework** for injection-resilient cybersecurity log analysis and evidence-grounded threat intelligence.
-
-Core invariants:
-1. **Raw Evidence Preservation:** Every uploaded file and raw log record is hashed (SHA-256) and stored immutably before normalization.
-2. **Syntactic Structure != Trust:** A JSON `user_agent` or `url` field is still `externally_controlled` even when syntactically valid.
-3. **Dual-Channel Isolation:** Structured telemetry (Channel A) and attacker-controlled text (Channel B) follow separate processing paths with explicit, auditable information-flow policies.
-4. **No Autonomous Tool Execution:** The LLM investigation engine has zero authority to execute shell commands, mutate the database, or alter security policies.
-5. **Deterministic Claim Verification:** Every factual claim produced by an LLM is extracted and checked deterministically against original security records.
-
-## 2. Service Topology
-
-```mermaid
-flowchart LR
-    Client["Analyst / Researcher Browser"] --> Nginx["Nginx Reverse Proxy (:80)"]
-    Nginx --> Frontend["React + Vite Frontend (:5173 / static)"]
-    Nginx --> Backend["FastAPI Backend (:8000)"]
-    Backend --> Postgres["PostgreSQL 16 (:5432)"]
-    Backend --> Redis["Redis 7 (:6379)"]
-    Backend --> Worker["Celery / Background Worker"]
-    Worker --> Postgres
-    Worker --> Redis
-    Backend --> MLEngine["ML & Correlation Engine (PyTorch / Sklearn / NetworkX / FAISS)"]
-    Backend --> LLMEngine["LLM Investigation & Verification Service"]
-```
-
-## 3. Dual-Channel Processing Pipeline
-
-```mermaid
-flowchart TD
-    Src["Security Data Sources (CSV, JSON, JSONL, Syslog, Apache, Nginx, Windows, NIDS)"] --> Ingest["Log Ingestion Engine + SHA-256"]
-    Ingest --> Norm["Normalization & Canonical Event Schema"]
-    Norm --> Prov["Field-Level Provenance Classification"]
-    Prov -->|"Validated Structured Fields"| ChA["Channel A: Structured Evidence"]
-    Prov -->|"Untrusted / External Text"| ChB["Channel B: Untrusted Textual Content"]
-    ChA --> Feat["Feature Extraction & Scaling"]
-    Feat --> ML["ML Anomaly Detection (IF, RF, OCSVM, Autoencoder)"]
-    ChB --> Inj["Injection Pattern & Contamination Analysis"]
-    Inj --> SafeRep["Safe Evidence-Linked References"]
-    ML --> Flow["Controlled Information Flow Gate"]
-    SafeRep --> Flow
-    Flow --> Corr["Temporal & Cross-Event Correlation (NetworkX)"]
-    Corr --> RAG["Provenance-Constrained FAISS Retrieval"]
-    RAG --> LLM["Provider-Agnostic LLM Investigation"]
-    LLM --> Claims["Claim Extraction"]
-    Claims --> Verify["Deterministic Claim Verification"]
-    Verify --> Abstain["Confidence & Abstention Engine"]
-    Abstain --> Out["Evidence-Grounded Threat Assessment"]
-```
-
-## 4. Module Boundaries (`backend/app/`)
-
-| Module | Responsibility |
-| :--- | :--- |
-| `core/` | Config, Argon2id security, JWT/cookie auth, RBAC, rate limiting, structured JSON logging |
-| `database/` | SQLAlchemy async/sync engine, session management, base models |
-| `models/` | Normalized ORM models (28 tables) |
-| `schemas/` | Pydantic v2 request/response contracts |
-| `ingestion/` | Extensible parser adapters (CSV, JSON, JSONL, Syslog, Apache, Nginx, Windows, NIDS) & Drain3 |
-| `provenance/` | Field-level provenance classifier & policy engine |
-| `dual_channel/` | Channel A extractor, Channel B analyzer, controlled information-flow gate |
-| `detection/` | Statistical detectors, Isolation Forest, Random Forest, One-Class SVM, PyTorch Autoencoder |
-| `correlation/` | NetworkX temporal, IP, session, and cross-event correlation graphs |
-| `adversarial/` | 14-category prompt injection scenario library & evaluation runner |
-| `investigation/` | FAISS vector store, provider-agnostic LLM client (Gemini / Offline), investigation orchestrator |
-| `verification/` | Claim extractor, deterministic evidence verifier, calibration & abstention logic |
-| `experiments/` | Dataset adapters, baselines (B1–B4, P1), ablation toggles, formal metrics |
-| `workers/` | Celery tasks for async ingestion, ML training, and experiment execution |
-| `api/` | Versioned REST endpoints under `/api/v1` |
+## 2. Frontend Architecture (`frontend/src/`)
+- **Entry & Routing (`App.tsx`):** Protected routes wrapped in `DashboardLayout` with `AuthProvider` and `QueryClientProvider`.
+- **API Client (`services/api.ts`):** Typed `apiFetch` targeting `/api/v1` with cookie credentials and `ApiError` propagation.
+- **Pages (`pages/`):** Overview, Ingestion, Log Explorer, Provenance & Dual Channel, Threat Detection & Correlation, Adversarial & Investigation, Evidence Explorer, Research Lab, Experiment Manager, Model Registry, Audit Logs, and Settings.

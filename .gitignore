@@ -25,6 +25,10 @@ data/uploads/
 data/models/
 data/faiss/
 data/artifacts/
+backend/data/research/unsw_nb15/raw/
+backend/data/research/unsw_nb15/processed/
+backend/data/research/unsw_nb15/v13_processed/
+backend/data/research/unsw_nb15/quarantine/
 *.db
 *.sqlite3
 

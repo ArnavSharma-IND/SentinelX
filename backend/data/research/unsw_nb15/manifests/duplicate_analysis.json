@@ -1,0 +1,19 @@
+{
+  "raw_excluding_id": {
+    "train_total_rows": 175341,
+    "train_unique_rows": 107740,
+    "train_duplicate_rows": 67601,
+    "test_total_rows": 82332,
+    "test_unique_rows": 55945,
+    "test_duplicate_rows": 26387,
+    "cross_partition_unique_overlap": 940,
+    "test_rows_matching_train_raw": 4247
+  },
+  "v12_unsw_6feature_vectors": {
+    "train_unique_vectors": 82620,
+    "test_unique_vectors": 43696,
+    "cross_partition_unique_vector_overlap": 2172,
+    "test_rows_matching_train_6features": 35257
+  },
+  "treatment": "Legitimate repeated network flows are preserved in the official benchmark; duplicate overlap is reported transparently for sensitivity analysis."
+}

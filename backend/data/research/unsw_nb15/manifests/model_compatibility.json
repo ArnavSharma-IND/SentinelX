@@ -1,0 +1,40 @@
+{
+  "isolation_forest": {
+    "compatible": true,
+    "input_shape": [
+      149039,
+      6
+    ],
+    "pred_shape": [
+      100
+    ],
+    "dec_shape": [
+      100
+    ]
+  },
+  "one_class_svm": {
+    "compatible": true,
+    "fit_sample_size": 10000,
+    "note": "O(n^2) RBF kernel complexity; verified on 10,000-row deterministic train sample",
+    "pred_shape": [
+      100
+    ],
+    "dec_shape": [
+      100
+    ]
+  },
+  "random_forest": {
+    "compatible": true,
+    "input_shape": [
+      149039,
+      6
+    ],
+    "pred_shape": [
+      100
+    ],
+    "proba_shape": [
+      100,
+      2
+    ]
+  }
+}

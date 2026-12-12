@@ -1,16 +1,134 @@
 @import "tailwindcss";
 
 :root {
-  --sx-bg: #f8fafc;
+  --sx-bg: #f7f8fa;
   --sx-surface: #ffffff;
-  --sx-border: #e2e8f0;
-  --sx-text: #0f172a;
-  --sx-muted: #64748b;
-  --sx-accent: #1e293b;
+  --sx-surface-secondary: #eff2f6;
+  --sx-text: #181c23;
+  --sx-muted: #5a6475;
+  --sx-border: rgba(24, 28, 35, 0.22);
+  --sx-border-subtle: rgba(24, 28, 35, 0.1);
+  --sx-accent: #3b5b7e;
+  --sx-accent-soft: rgba(59, 91, 126, 0.1);
+  --sx-glass: rgba(255, 255, 255, 0.78);
+
+  /* Restrained semantic status tokens */
+  --sx-critical: #a63a3a;
+  --sx-high: #b45309;
+  --sx-medium: #9a7417;
+  --sx-low: #2e6f52;
+  --sx-info: #4c6382;
 }
 
+[data-theme="dark"] {
+  --sx-bg: #0b1120;
+  --sx-surface: #131b2e;
+  --sx-surface-secondary: #1a243b;
+  --sx-text: #e2e8f0;
+  --sx-muted: #94a3b8;
+  --sx-border: rgba(226, 232, 240, 0.22);
+  --sx-border-subtle: rgba(226, 232, 240, 0.1);
+  --sx-accent: #6b8fb5;
+  --sx-accent-soft: rgba(107, 143, 181, 0.14);
+  --sx-glass: rgba(19, 27, 46, 0.8);
+
+  --sx-critical: #e07070;
+  --sx-high: #e09145;
+  --sx-medium: #d4b04c;
+  --sx-low: #58a682;
+  --sx-info: #7ca0c9;
+}
+
+html,
 body {
   background-color: var(--sx-bg);
   color: var(--sx-text);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.font-editorial {
+  font-family: "Questrial", "Inter", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.font-mono-tech {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sxFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sx-enter {
+  animation: sxFadeUp 220ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  .sx-enter {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Dark-mode token coherence for legacy utility classes across subpages */
+[data-theme="dark"] .bg-white {
+  background-color: var(--sx-surface) !important;
+}
+
+[data-theme="dark"] .bg-slate-50,
+[data-theme="dark"] .bg-slate-100 {
+  background-color: var(--sx-surface-secondary) !important;
+}
+
+[data-theme="dark"] .bg-slate-900 {
+  background-color: var(--sx-accent) !important;
+  color: #0b1120 !important;
+}
+
+[data-theme="dark"] .text-slate-900,
+[data-theme="dark"] .text-slate-800,
+[data-theme="dark"] .text-slate-700 {
+  color: var(--sx-text) !important;
+}
+
+[data-theme="dark"] .text-slate-600,
+[data-theme="dark"] .text-slate-500 {
+  color: var(--sx-muted) !important;
+}
+
+[data-theme="dark"] .border-slate-200,
+[data-theme="dark"] .border-slate-300,
+[data-theme="dark"] .border-slate-100,
+[data-theme="dark"] .divide-slate-100 > :not(:last-child),
+[data-theme="dark"] .divide-slate-200 > :not(:last-child) {
+  border-color: var(--sx-border-subtle) !important;
+}
+
+[data-theme="dark"] pre,
+[data-theme="dark"] code,
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  color: var(--sx-text);
+  border-color: var(--sx-border-subtle);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background-color: var(--sx-surface-secondary);
 }

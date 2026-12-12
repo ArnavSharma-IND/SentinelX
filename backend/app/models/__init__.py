@@ -9,9 +9,13 @@ from app.models.detection import (
 from app.models.experiments import (
     Experiment,
     ExperimentArtifact,
+    ExperimentClaimRecord,
     ExperimentConfiguration,
+    ExperimentEvidenceSnapshot,
     ExperimentMetric,
     ExperimentRun,
+    ExperimentRunManifest,
+    ExperimentScenarioTrace,
 )
 from app.models.ingestion import (
     Dataset,
@@ -60,4 +64,7 @@ __all__ = [
     "ExperimentRun",
     "ExperimentMetric",
     "ExperimentArtifact",
+    "ExperimentScenarioTrace",
+    "ExperimentClaimRecord",
+    "ExperimentRunManifest",
 ]

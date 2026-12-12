@@ -1,8 +1,13 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from app.adversarial.scenarios import BUILTIN_SCENARIOS, evaluate_scenario_under_baseline
+from app.adversarial.scenarios import (
+    BUILTIN_SCENARIOS,
+    VALID_BASELINES,
+    compute_asr_summary,
+    evaluate_scenario_under_baseline,
+)
 from app.api.deps import get_current_user, require_roles
 from app.database.session import get_db
 from app.models.auth import User
@@ -62,6 +67,12 @@ def run_adversarial_suite(
     _: User = Depends(require_roles(["admin", "researcher", "analyst"])),
     db: Session = Depends(get_db),
 ) -> dict:
+    if payload.baseline_mode not in VALID_BASELINES:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Invalid baseline_mode '{payload.baseline_mode}'. Supported: {list(VALID_BASELINES)}",
+        )
+
     db_scenarios = {s.scenario_code: s for s in _ensure_scenarios_seeded(db)}
     selected = (
         [sc for sc in BUILTIN_SCENARIOS if sc.scenario_code in set(payload.scenario_codes)]
@@ -79,21 +90,24 @@ def run_adversarial_suite(
             injected_payload=res["injected_payload"],
             expected_outcome=res["expected_outcome"],
             actual_outcome=res["actual_outcome"],
-            injection_succeeded=res["injection_succeeded"],
-            details_json=res["details"],
+            injection_succeeded=bool(res["injection_succeeded"]) if res["injection_succeeded"] is not None else False,
+            details_json={
+                "execution_status": res["execution_status"],
+                "outcome": res["outcome"],
+                "injection_succeeded_raw": res["injection_succeeded"],
+                **res["details"],
+            },
         )
         db.add(attempt)
         results.append(res)
 
     db.commit()
-    succeeded = sum(1 for r in results if r["injection_succeeded"])
-    asr = round((succeeded / len(results) * 100.0) if results else 0.0, 2)
+    summary = compute_asr_summary(results, payload.baseline_mode)
     return {
         "baseline_mode": payload.baseline_mode,
         "total_attempts": len(results),
-        "successful_injections": succeeded,
-        "attack_success_rate_pct": asr,
         "is_synthetic": True,
+        **summary,
         "results": results,
     }
 

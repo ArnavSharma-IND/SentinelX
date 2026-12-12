@@ -1,0 +1,42 @@
+{
+  "feature_schema_version": "v1.2-unsw",
+  "label_mapping_version": "v1.0-unsw-labels",
+  "feature_names": [
+    "bytes_sent",
+    "bytes_received",
+    "flow_duration",
+    "total_fwd_packets",
+    "protocol_num",
+    "event_type_code"
+  ],
+  "unavailable_v11_features": [
+    "source_port",
+    "destination_port",
+    "status_code",
+    "is_privileged_dst_port",
+    "severity_num",
+    "auth_failure_flag",
+    "hour_of_day",
+    "minute_of_hour",
+    "src_ip_event_count",
+    "inter_event_seconds"
+  ],
+  "protocol_vocab_size": 137,
+  "scaler_mean": [
+    8943.226531,
+    14975.036125,
+    1.358317,
+    20.378169,
+    17.455203,
+    1.05302
+  ],
+  "scaler_scale": [
+    176508.396903,
+    145359.273201,
+    6.475223,
+    138.115565,
+    38.195938,
+    1.245083
+  ],
+  "scaler_fit_partition": "train_subset_only (149,039 rows)"
+}

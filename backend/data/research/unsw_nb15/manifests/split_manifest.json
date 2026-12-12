@@ -1,0 +1,26 @@
+{
+  "split_metadata": {
+    "official_train_count": 175341,
+    "official_test_count": 82332,
+    "train_subset_count": 149039,
+    "validation_subset_count": 26302,
+    "held_out_test_count": 82332,
+    "quarantined_train": 0,
+    "quarantined_test": 0,
+    "val_ratio": 0.15,
+    "random_seed": 42,
+    "stratified_by": "label+attack_cat"
+  },
+  "train_binary_counts": {
+    "0_benign": 47600,
+    "1_malicious": 101439
+  },
+  "val_binary_counts": {
+    "0_benign": 8400,
+    "1_malicious": 17902
+  },
+  "test_binary_counts": {
+    "0_benign": 37000,
+    "1_malicious": 45332
+  }
+}

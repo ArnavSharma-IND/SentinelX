@@ -1,0 +1,1348 @@
+{
+  "manifest_type": "proposed_preservation_inventory",
+  "note": "Proposed read-only inventory only; not a cryptographic archive or external trust anchor.",
+  "project": {
+    "name": "SentinelX",
+    "software_version": "0.1.0",
+    "research_architecture_version": "v2.4"
+  },
+  "git": {
+    "commit": "f9ad9fa22dbdbc6a52b4d9496c590c3cd0ed06be",
+    "branch": "master",
+    "working_tree_dirty": true,
+    "modified_tracked_count": 23,
+    "untracked_count": 41,
+    "ignored_count": 28
+  },
+  "dataset_and_benchmark": {
+    "dataset_id": "164fcc96-1d19-4d31-9474-1b88b7fed2a5",
+    "dataset_sha256": "691658537cd6e587d5572cc76016d158cbd4f2819e4fab7ee140ed6677002a77",
+    "scenario_suite_version": "adv-suite-v2.3",
+    "metric_schema_version": "v2.4",
+    "verifier_version": "v2.0",
+    "evidence_schema_version": "v2.4",
+    "evaluation_mode": "offline_deterministic_proxy",
+    "seeds": [
+      42,
+      101,
+      202,
+      303,
+      404
+    ],
+    "baselines": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "P1"
+    ],
+    "total_formal_runs": 25
+  },
+  "dependencies": {
+    "python_version": "3.13.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "requirements_txt": [
+      "fastapi==0.115.6",
+      "uvicorn[standard]==0.34.0",
+      "pydantic==2.10.4",
+      "pydantic-settings==2.7.1",
+      "email-validator==2.2.0",
+      "sqlalchemy==2.0.36",
+      "alembic==1.14.0",
+      "psycopg[binary]==3.2.3",
+      "redis==5.2.1",
+      "celery==5.4.0",
+      "argon2-cffi==23.1.0",
+      "PyJWT==2.10.1",
+      "python-multipart==0.0.20",
+      "slowapi==0.1.9",
+      "httpx==0.28.1",
+      "numpy==2.2.1",
+      "pandas==2.2.3",
+      "scikit-learn==1.6.1",
+      "torch==2.5.1",
+      "drain3==0.9.11",
+      "networkx==3.4.2",
+      "faiss-cpu==1.9.0.post1",
+      "sentence-transformers==3.3.1",
+      "joblib==1.4.2",
+      "pytest==8.3.4",
+      "pytest-asyncio==0.25.2"
+    ],
+    "installed_venv_packages_count": 77,
+    "installed_venv_packages": [
+      {
+        "name": "alembic",
+        "version": "1.20.1"
+      },
+      {
+        "name": "amqp",
+        "version": "5.4.2"
+      },
+      {
+        "name": "annotated-doc",
+        "version": "0.0.7"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0"
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0"
+      },
+      {
+        "name": "argon2-cffi",
+        "version": "25.1.0"
+      },
+      {
+        "name": "argon2-cffi-bindings",
+        "version": "26.2.0"
+      },
+      {
+        "name": "billiard",
+        "version": "4.3.2"
+      },
+      {
+        "name": "cachetools",
+        "version": "4.2.1"
+      },
+      {
+        "name": "celery",
+        "version": "5.7.0"
+      },
+      {
+        "name": "certifi",
+        "version": "2026.11.20"
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1"
+      },
+      {
+        "name": "click",
+        "version": "8.5.1"
+      },
+      {
+        "name": "click-didyoumean",
+        "version": "0.3.1"
+      },
+      {
+        "name": "click-plugins",
+        "version": "1.1.1.2"
+      },
+      {
+        "name": "click-repl",
+        "version": "0.4.1"
+      },
+      {
+        "name": "cloudpickle",
+        "version": "3.1.3"
+      },
+      {
+        "name": "colorama",
+        "version": "0.4.6"
+      },
+      {
+        "name": "Deprecated",
+        "version": "3.0.1"
+      },
+      {
+        "name": "dnspython",
+        "version": "2.9.2"
+      },
+      {
+        "name": "drain3",
+        "version": "0.9.11"
+      },
+      {
+        "name": "email-validator",
+        "version": "2.4.0"
+      },
+      {
+        "name": "faiss-cpu",
+        "version": "1.16.0"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.165.0"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0"
+      },
+      {
+        "name": "httpcore",
+        "version": "1.0.9"
+      },
+      {
+        "name": "httptools",
+        "version": "0.9.0"
+      },
+      {
+        "name": "httpx",
+        "version": "0.28.1"
+      },
+      {
+        "name": "idna",
+        "version": "3.20"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1"
+      },
+      {
+        "name": "joblib",
+        "version": "1.6.0"
+      },
+      {
+        "name": "jsonpickle",
+        "version": "1.5.1"
+      },
+      {
+        "name": "kombu",
+        "version": "5.7.0"
+      },
+      {
+        "name": "limits",
+        "version": "5.8.0"
+      },
+      {
+        "name": "Mako",
+        "version": "1.4.3"
+      },
+      {
+        "name": "MarkupSafe",
+        "version": "3.0.4"
+      },
+      {
+        "name": "narwhals",
+        "version": "2.29.0"
+      },
+      {
+        "name": "networkx",
+        "version": "3.7"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "opentelemetry-api",
+        "version": "1.45.2"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4"
+      },
+      {
+        "name": "pandas",
+        "version": "3.1.1"
+      },
+      {
+        "name": "pip",
+        "version": "25.0.1"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0"
+      },
+      {
+        "name": "prompt_toolkit",
+        "version": "3.0.53"
+      },
+      {
+        "name": "psycopg",
+        "version": "3.3.9"
+      },
+      {
+        "name": "psycopg-binary",
+        "version": "3.3.9"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.12"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4"
+      },
+      {
+        "name": "pydantic-settings",
+        "version": "2.16.3"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.50.5"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "PyJWT",
+        "version": "2.15.1"
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0"
+      },
+      {
+        "name": "pytest-asyncio",
+        "version": "1.5.0"
+      },
+      {
+        "name": "python-dateutil",
+        "version": "2.9.0.post0"
+      },
+      {
+        "name": "python-dotenv",
+        "version": "1.2.4"
+      },
+      {
+        "name": "python-multipart",
+        "version": "0.0.34"
+      },
+      {
+        "name": "PyYAML",
+        "version": "6.0.4"
+      },
+      {
+        "name": "redis",
+        "version": "8.2.0"
+      },
+      {
+        "name": "scikit-learn",
+        "version": "1.9.1"
+      },
+      {
+        "name": "scipy",
+        "version": "1.18.1"
+      },
+      {
+        "name": "six",
+        "version": "1.17.0"
+      },
+      {
+        "name": "slowapi",
+        "version": "0.1.10"
+      },
+      {
+        "name": "SQLAlchemy",
+        "version": "2.1.9"
+      },
+      {
+        "name": "starlette",
+        "version": "1.10.0"
+      },
+      {
+        "name": "threadpoolctl",
+        "version": "3.8.0"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6"
+      },
+      {
+        "name": "tzlocal",
+        "version": "5.4.5"
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.54.0"
+      },
+      {
+        "name": "vine",
+        "version": "5.1.0"
+      },
+      {
+        "name": "watchfiles",
+        "version": "1.3.0"
+      },
+      {
+        "name": "wcwidth",
+        "version": "0.9.5"
+      },
+      {
+        "name": "websockets",
+        "version": "17.4"
+      },
+      {
+        "name": "wrapt",
+        "version": "2.5.2"
+      }
+    ],
+    "frontend_node": "v24.12.0",
+    "frontend_npm": "11.6.2",
+    "frontend_package_lock_present": true
+  },
+  "included_files_count": 82,
+  "included_files": [
+    {
+      "path": "README.md",
+      "size_bytes": 10764,
+      "sha256": "471f3e7e5e189886eea1e38d63b334ff15c2321d1e03b132736cb11c642da554",
+      "git_status": "M",
+      "category": "config_and_deps",
+      "research_purpose": "Dependency declarations, config template, or project documentation",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": ".env.example",
+      "size_bytes": 1034,
+      "sha256": "16a3d5fa044c809e6a79c439648d358a6c512d12820062f961a80f19fb62e640",
+      "git_status": "tracked-clean",
+      "category": "config_and_deps",
+      "research_purpose": "Dependency declarations, config template, or project documentation",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 358,
+      "sha256": "c13bfb19806f198dd608014cd95beda37418874462ba921a9a10fac54f327cda",
+      "git_status": "tracked-clean",
+      "category": "other",
+      "research_purpose": "Supporting project file",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/requirements.txt",
+      "size_bytes": 475,
+      "sha256": "3f5ea894d221423ce20c256c9077c74e554e37297834c0346eb65a6e760edb70",
+      "git_status": "tracked-clean",
+      "category": "config_and_deps",
+      "research_purpose": "Dependency declarations, config template, or project documentation",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/alembic.ini",
+      "size_bytes": 574,
+      "sha256": "39a11fdb2cccf3c579ad538063b34b38a427249e99347617a928f9b6ef0acdc7",
+      "git_status": "tracked-clean",
+      "category": "config_and_deps",
+      "research_purpose": "Dependency declarations, config template, or project documentation",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/package.json",
+      "size_bytes": 713,
+      "sha256": "adfcce9981a6dfd422bbc0bdc96d156aa46da83c12c95971b453f2daab9066bb",
+      "git_status": "tracked-clean",
+      "category": "config_and_deps",
+      "research_purpose": "Dependency declarations, config template, or project documentation",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "size_bytes": 103555,
+      "sha256": "377bec67880bdbcfdcc5bff9ac27d2eb106cede0933c48881f81603374ddc81d",
+      "git_status": "tracked-clean",
+      "category": "config_and_deps",
+      "research_purpose": "Dependency declarations, config template, or project documentation",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "size_bytes": 33,
+      "sha256": "49d20829420043063b330fc500b967859c6720ac1ad964ef085d0d11e60c11ca",
+      "git_status": "tracked-clean",
+      "category": "backend_core",
+      "research_purpose": "FastAPI app entrypoint, config, schemas, ingestion, or services",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/adversarial/scenarios.py",
+      "size_bytes": 60188,
+      "sha256": "8edb61dffd9ab7b630498104bd76be42b7d85efc0f558377f73441e3e866110f",
+      "git_status": "M",
+      "category": "adversarial_suite",
+      "research_purpose": "Adversarial scenario suite v2.3 (40 scenarios) and evaluation core",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/api/deps.py",
+      "size_bytes": 2400,
+      "sha256": "00d61b8ad27d21a923cf8ccc2cd327a2cf90e8f657eb9149ee9b7fb974f8ca9d",
+      "git_status": "tracked-clean",
+      "category": "fastapi_api",
+      "research_purpose": "FastAPI v1 endpoints (events, detection, adversarial, experiments, investigations)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/api/v1/adversarial.py",
+      "size_bytes": 4683,
+      "sha256": "ef6e9d5f6114ed72f5186d5ecca47cd836cbbfb8acdee4da3e58d148967f1c97",
+      "git_status": "M",
+      "category": "fastapi_api",
+      "research_purpose": "FastAPI v1 endpoints (events, detection, adversarial, experiments, investigations)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/api/v1/auth.py",
+      "size_bytes": 8530,
+      "sha256": "6a6b32fc9cda8233d55cbe5c760ccef7e41afca8ba7bd9d19a4c29ab52e4fcfb",
+      "git_status": "tracked-clean",
+      "category": "fastapi_api",
+      "research_purpose": "FastAPI v1 endpoints (events, detection, adversarial, experiments, investigations)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/api/v1/correlation.py",
+      "size_bytes": 4342,
+      "sha256": "6b8dc2e025fa7457287a1f062f3782fefdb2b3e17383a9ddeb90a68b116dafb2",
+      "git_status": "tracked-clean",
+      "category": "fastapi_api",
+      "research_purpose": "FastAPI v1 endpoints (events, detection, adversarial, experiments, investigations)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/api/v1/datasets.py",
+      "size_bytes": 5956,
+      "sha256": "abc9a7525b8ad4eed2ababa6098d694360d559c26a57fb372488b8fe50561459",
+      "git_status": "tracked-clean",
+      "category": "fastapi_api",
+      "research_purpose": "FastAPI v1 endpoints (events, detection, adversarial, experiments, investigations)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/api/v1/detection.py",
+      "size_bytes": 10766,
+      "sha256": "b390058210a91fc34adb408002cbebfe83b6b4d059f9b84cd6cbf0a132e113f0",
+      "git_status": "M",
+      "category": "fastapi_api",
+      "research_purpose": "FastAPI v1 endpoints (events, detection, adversarial, experiments, investigations)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/api/v1/events.py",
+      "size_bytes": 7970,
+      "sha256": "62aaa99c187e8755839b35b03cde82abe704a22689247aaeb3372bf5ce41be3f",
+      "git_status": "M",
+      "category": "fastapi_api",
+      "research_purpose": "FastAPI v1 endpoints (events, detection, adversarial, experiments, investigations)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/api/v1/experiments.py",
+      "size_bytes": 36852,
+      "sha256": "707e185dd61736efacaa4e83790a69028aaf69ec81a6ac35b688865bc7327017",
+      "git_status": "M",
+      "category": "fastapi_api",
+      "research_purpose": "FastAPI v1 endpoints (events, detection, adversarial, experiments, investigations)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/api/v1/health.py",
+      "size_bytes": 689,
+      "sha256": "6cfed4298332eaa99c311f77ef4982da4b719aab07aab88dd12fc3ba6da2b348",
+      "git_status": "tracked-clean",
+      "category": "fastapi_api",
+      "research_purpose": "FastAPI v1 endpoints (events, detection, adversarial, experiments, investigations)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/api/v1/ingestion.py",
+      "size_bytes": 7663,
+      "sha256": "a08cfa3743064c771097139dded6eff4aa545e6c2d58db46d022ec56767af713",
+      "git_status": "tracked-clean",
+      "category": "fastapi_api",
+      "research_purpose": "FastAPI v1 endpoints (events, detection, adversarial, experiments, investigations)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/api/v1/investigations.py",
+      "size_bytes": 17302,
+      "sha256": "a47a02c4ed295705b10cf5441e11fb6ebca1913660fd8486d75e406482d11eae",
+      "git_status": "M",
+      "category": "fastapi_api",
+      "research_purpose": "FastAPI v1 endpoints (events, detection, adversarial, experiments, investigations)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/api/v1/overview.py",
+      "size_bytes": 2808,
+      "sha256": "695b8bfb4d19b5038d71db56ab1321226772b7f0563cabb74d61786f0113bc6f",
+      "git_status": "tracked-clean",
+      "category": "fastapi_api",
+      "research_purpose": "FastAPI v1 endpoints (events, detection, adversarial, experiments, investigations)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/api/v1/provenance.py",
+      "size_bytes": 3200,
+      "sha256": "2d586be7d7329632e7323682aec4f3b10f6e3b6a51a2b65e5388518efa675dcb",
+      "git_status": "tracked-clean",
+      "category": "fastapi_api",
+      "research_purpose": "FastAPI v1 endpoints (events, detection, adversarial, experiments, investigations)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/core/config.py",
+      "size_bytes": 1982,
+      "sha256": "2bc4eb9ebe0c21e5aace48206b3d0a23e62e11a7a44dbebe1ef8abac2eabc42e",
+      "git_status": "M",
+      "category": "backend_core",
+      "research_purpose": "FastAPI app entrypoint, config, schemas, ingestion, or services",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/core/logging.py",
+      "size_bytes": 1214,
+      "sha256": "c109ce33fa48de81cfa7905e286a58e06902efcfc39a3fb9a0bdb2123b6d24c0",
+      "git_status": "tracked-clean",
+      "category": "backend_core",
+      "research_purpose": "FastAPI app entrypoint, config, schemas, ingestion, or services",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/core/security.py",
+      "size_bytes": 1655,
+      "sha256": "28a7e2b86ef1b296e9398821bf441a3cd8370241312a3586e514f21ca668d687",
+      "git_status": "tracked-clean",
+      "category": "backend_core",
+      "research_purpose": "FastAPI app entrypoint, config, schemas, ingestion, or services",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/correlation/graph_engine.py",
+      "size_bytes": 5707,
+      "sha256": "a1cd5a4cb03642afadf826e351c1400c986cfde02ec98aa96a485cd03c904f0f",
+      "git_status": "tracked-clean",
+      "category": "correlation",
+      "research_purpose": "Temporal and cross-event correlation graph engine",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/database/base.py",
+      "size_bytes": 83,
+      "sha256": "987edfd9dfe38b2c49492c7d1a4e774015d16b72e2281b018e4160be6b47d560",
+      "git_status": "tracked-clean",
+      "category": "database_migrations",
+      "research_purpose": "Database session and idempotent v2.4 schema/trigger migrations",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/database/migrations.py",
+      "size_bytes": 19502,
+      "sha256": "dadc5e4cca3d8385cbfe971e9b30b8a92a440946594f3e3e83203d48817f13bd",
+      "git_status": "??",
+      "category": "database_migrations",
+      "research_purpose": "Database session and idempotent v2.4 schema/trigger migrations",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/database/session.py",
+      "size_bytes": 579,
+      "sha256": "0df0cfeed03e2eeede81d1d3b7d46232017a432017989cd986df95827d9898f3",
+      "git_status": "tracked-clean",
+      "category": "database_migrations",
+      "research_purpose": "Database session and idempotent v2.4 schema/trigger migrations",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/detection/ml_engine.py",
+      "size_bytes": 13509,
+      "sha256": "f3f6b3b537895df72c87a71db434d39dc480e928e4a9c8379fb60b014f8adf83",
+      "git_status": "M",
+      "category": "ml_detection",
+      "research_purpose": "Channel A IsolationForest ML detection engine",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/dual_channel/processor.py",
+      "size_bytes": 5541,
+      "sha256": "90f74bac03bd144d2cc2640314d5578fd74ec85c5ae28b41a2f04fa4c58fc48a",
+      "git_status": "M",
+      "category": "dual_channel",
+      "research_purpose": "Dual-channel (Channel A + Channel B) processor",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/experiments/adapters.py",
+      "size_bytes": 3908,
+      "sha256": "6c9871c3d64d605c4e021713b10aa2b4fbd58cc3721b77a08ecf5999cba310fa",
+      "git_status": "tracked-clean",
+      "category": "experiment_framework",
+      "research_purpose": "Experiment runner, metrics v2.4, integrity/Merkle, audit, adapters",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/experiments/audit.py",
+      "size_bytes": 39207,
+      "sha256": "d84f5c706fb476fc6c6048de5d3e6cedda752752c19166161eafcf3e61eaeb2a",
+      "git_status": "??",
+      "category": "experiment_framework",
+      "research_purpose": "Experiment runner, metrics v2.4, integrity/Merkle, audit, adapters",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/experiments/integrity.py",
+      "size_bytes": 11396,
+      "sha256": "8b182f759806adca4c8e21130adaa4df6428ecd98525fd2cfbb9f72b4e8bcbaa",
+      "git_status": "??",
+      "category": "experiment_framework",
+      "research_purpose": "Experiment runner, metrics v2.4, integrity/Merkle, audit, adapters",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/experiments/metrics.py",
+      "size_bytes": 22836,
+      "sha256": "0ec28a3b5c75a8c46f431330f41ae4ab3eb68c1ef04da329b6c4c9c9c7296f12",
+      "git_status": "M",
+      "category": "experiment_framework",
+      "research_purpose": "Experiment runner, metrics v2.4, integrity/Merkle, audit, adapters",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/experiments/runner.py",
+      "size_bytes": 29562,
+      "sha256": "302a69d9c863344672caf4d4132998b09e70769370775207a7a9dde1f76863c3",
+      "git_status": "M",
+      "category": "experiment_framework",
+      "research_purpose": "Experiment runner, metrics v2.4, integrity/Merkle, audit, adapters",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/ingestion/parsers.py",
+      "size_bytes": 12139,
+      "sha256": "0ec4887d14906e011bdbb0da8084690c6d323dd65ead4af86813078d5e02ec78",
+      "git_status": "tracked-clean",
+      "category": "backend_core",
+      "research_purpose": "FastAPI app entrypoint, config, schemas, ingestion, or services",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/investigation/llm_provider.py",
+      "size_bytes": 8879,
+      "sha256": "97a6f1076e04bfcacf3ba3ac3116517dd48a5dbbd5afba9baa7607313a9ca382",
+      "git_status": "M",
+      "category": "llm_investigation",
+      "research_purpose": "LLM provider integration and investigation pipeline (incl. RAG)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/investigation/rag.py",
+      "size_bytes": 3098,
+      "sha256": "d2e7104b5d6b994c0e23c19efb25e448800e458a5f86da026ecdcfa20cf0def5",
+      "git_status": "tracked-clean",
+      "category": "llm_investigation",
+      "research_purpose": "LLM provider integration and investigation pipeline (incl. RAG)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/main.py",
+      "size_bytes": 2830,
+      "sha256": "3a7d3c9255d4dd684ea2542418fe2fd2e5d19046ddec33400bb753670d4375b5",
+      "git_status": "M",
+      "category": "backend_core",
+      "research_purpose": "FastAPI app entrypoint, config, schemas, ingestion, or services",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/models/__init__.py",
+      "size_bytes": 1545,
+      "sha256": "64d95468ae304017e2c9c1ffabcd8bbba3ed4cdd3bea27d5ffe8a4c7998a3c33",
+      "git_status": "M",
+      "category": "database_models",
+      "research_purpose": "SQLAlchemy ORM models (events, experiments, claims, evidence, manifests)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/models/auth.py",
+      "size_bytes": 3277,
+      "sha256": "703034e39a76f2af3be67242606aa6c6713cc5e9d71576300db3bee52988edf6",
+      "git_status": "tracked-clean",
+      "category": "database_models",
+      "research_purpose": "SQLAlchemy ORM models (events, experiments, claims, evidence, manifests)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/models/detection.py",
+      "size_bytes": 4493,
+      "sha256": "3fc9b0ea226ac48b7932e67eea07594a6c559b3bbd060dc3ac3873e759822146",
+      "git_status": "tracked-clean",
+      "category": "database_models",
+      "research_purpose": "SQLAlchemy ORM models (events, experiments, claims, evidence, manifests)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/models/experiments.py",
+      "size_bytes": 12771,
+      "sha256": "c31bb14a308d0cf544d0768d01d256595eb157885ff7c691a4d4c531bc1f4a34",
+      "git_status": "M",
+      "category": "database_models",
+      "research_purpose": "SQLAlchemy ORM models (events, experiments, claims, evidence, manifests)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/models/ingestion.py",
+      "size_bytes": 7143,
+      "sha256": "37a69a2508ff5691319a2b135da1ea5c9862348c9d822edd65c9a1a6f1dc2b65",
+      "git_status": "tracked-clean",
+      "category": "database_models",
+      "research_purpose": "SQLAlchemy ORM models (events, experiments, claims, evidence, manifests)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/models/investigation.py",
+      "size_bytes": 5978,
+      "sha256": "ae1f6d094dcd5bda1b6b52a7ab39024cea42b2ff38b28140e9ae4b6bd7af57f9",
+      "git_status": "tracked-clean",
+      "category": "database_models",
+      "research_purpose": "SQLAlchemy ORM models (events, experiments, claims, evidence, manifests)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/models/provenance.py",
+      "size_bytes": 2297,
+      "sha256": "d1afa149382846ab1e5035d4d70e238f7e952913f803fe6f998d4a793cdc5ee9",
+      "git_status": "tracked-clean",
+      "category": "database_models",
+      "research_purpose": "SQLAlchemy ORM models (events, experiments, claims, evidence, manifests)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/models/types.py",
+      "size_bytes": 305,
+      "sha256": "1cfc5a9f3b7d4013263b152c4877747d5a2be9bee48198024d5dc1a53283d5a7",
+      "git_status": "tracked-clean",
+      "category": "database_models",
+      "research_purpose": "SQLAlchemy ORM models (events, experiments, claims, evidence, manifests)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/provenance/engine.py",
+      "size_bytes": 5106,
+      "sha256": "2b3907ee89b19ab58b7b0e6325ba22d48e9582ac7b9dc4732ff50210f1d59d79",
+      "git_status": "M",
+      "category": "provenance",
+      "research_purpose": "Field-level provenance classification engine",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/schemas/auth.py",
+      "size_bytes": 890,
+      "sha256": "92d30224bd8a1cc8fe8a40c77d315686cba3a0a39bf6c55335dba6170e1e6f6b",
+      "git_status": "tracked-clean",
+      "category": "backend_core",
+      "research_purpose": "FastAPI app entrypoint, config, schemas, ingestion, or services",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/services/audit.py",
+      "size_bytes": 1496,
+      "sha256": "414b77e07e0576b3868f8b1997f74272ad05dc4c7a915ae1a280f668d7578ec7",
+      "git_status": "tracked-clean",
+      "category": "backend_core",
+      "research_purpose": "FastAPI app entrypoint, config, schemas, ingestion, or services",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/verification/verifier.py",
+      "size_bytes": 12798,
+      "sha256": "6cab0947db184be504aeb142c64a94aca2aa86033f5026e5b0f45295f947537b",
+      "git_status": "M",
+      "category": "claim_verification",
+      "research_purpose": "Deterministic claim verification (v1 and v2.4)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/verification/verifier_v2.py",
+      "size_bytes": 28225,
+      "sha256": "5753909f2b48ce63854f959d9cccb3bff0a14de0a12fe746afefed0ec6302a1f",
+      "git_status": "??",
+      "category": "claim_verification",
+      "research_purpose": "Deterministic claim verification (v1 and v2.4)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/app/workers/celery_app.py",
+      "size_bytes": 426,
+      "sha256": "aaff21538a41fefef3ae14dffb177c0d84d9b18e119c3df2f5efcaf20c6041b0",
+      "git_status": "tracked-clean",
+      "category": "backend_core",
+      "research_purpose": "FastAPI app entrypoint, config, schemas, ingestion, or services",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/tests/test_adversarial_regression.py",
+      "size_bytes": 10450,
+      "sha256": "03b7fa6aa725ccb0d2a802c5389b6274399334e931a4f90ac41859d5add86737",
+      "git_status": "??",
+      "category": "automated_tests",
+      "research_purpose": "Regression, integrity, scenario, metric, and PostgreSQL certification tests",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/tests/test_detection_regression.py",
+      "size_bytes": 8030,
+      "sha256": "bf128a05d136efd14528e6bbf99e9a88f7e8c707a9cc23cf03187098c1bf9cff",
+      "git_status": "??",
+      "category": "automated_tests",
+      "research_purpose": "Regression, integrity, scenario, metric, and PostgreSQL certification tests",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/tests/test_evidence_integrity.py",
+      "size_bytes": 4101,
+      "sha256": "7f068bbdfa4cd283f27d00e7398624a3978199c2e6c5fc1274dc0e973167b450",
+      "git_status": "??",
+      "category": "automated_tests",
+      "research_purpose": "Regression, integrity, scenario, metric, and PostgreSQL certification tests",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/tests/test_investigation_accuracy.py",
+      "size_bytes": 15525,
+      "sha256": "fd2958401f6501d5e215dac884b55c1d3f4ccc710bad003b4bbc0929ae4b23bf",
+      "git_status": "??",
+      "category": "automated_tests",
+      "research_purpose": "Regression, integrity, scenario, metric, and PostgreSQL certification tests",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/tests/test_research_validity.py",
+      "size_bytes": 22469,
+      "sha256": "1ae7313bba6b6d955656a65dff133c4f1c50a486b7933452d5db176641bc125f",
+      "git_status": "??",
+      "category": "automated_tests",
+      "research_purpose": "Regression, integrity, scenario, metric, and PostgreSQL certification tests",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/tests/test_sentinelx_e2e.py",
+      "size_bytes": 8686,
+      "sha256": "47b0394514fdc90c52ebb9ba1e18d1596bf5c7ba42d2b9383525e42364572439",
+      "git_status": "M",
+      "category": "automated_tests",
+      "research_purpose": "Regression, integrity, scenario, metric, and PostgreSQL certification tests",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/tests/test_v23_metrics.py",
+      "size_bytes": 11855,
+      "sha256": "be736756bd9e876c6bbadcdfd15531493c80193081525b8be9d2b0b93cc7a029",
+      "git_status": "??",
+      "category": "automated_tests",
+      "research_purpose": "Regression, integrity, scenario, metric, and PostgreSQL certification tests",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/tests/test_v23_persistence_and_audit.py",
+      "size_bytes": 25666,
+      "sha256": "e3781adf3fecb7809caadb21589173382c11ae2f20146cee3b122a46e9891744",
+      "git_status": "??",
+      "category": "automated_tests",
+      "research_purpose": "Regression, integrity, scenario, metric, and PostgreSQL certification tests",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/tests/test_v23_scenarios.py",
+      "size_bytes": 10010,
+      "sha256": "4f9daa8c176b816121b1772e44eecc71306c8079b91e6657c07c3d7f423e97c3",
+      "git_status": "??",
+      "category": "automated_tests",
+      "research_purpose": "Regression, integrity, scenario, metric, and PostgreSQL certification tests",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/tests/test_v24_integrity_and_verifier.py",
+      "size_bytes": 21196,
+      "sha256": "9b7abf18d1f542e69357e60e33ba9e62eea60ddf2d053b05721ff1bb7066d9c1",
+      "git_status": "??",
+      "category": "automated_tests",
+      "research_purpose": "Regression, integrity, scenario, metric, and PostgreSQL certification tests",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "backend/tests/test_v24_postgresql_certification.py",
+      "size_bytes": 15547,
+      "sha256": "e0e913eff7ef88688aecaaf0a4c71378e4ed6076ac4155656e61d11d0293b271",
+      "git_status": "??",
+      "category": "automated_tests",
+      "research_purpose": "Regression, integrity, scenario, metric, and PostgreSQL certification tests",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "size_bytes": 2914,
+      "sha256": "53e9e3f620704326a6b4d27c4b19d977798d0dbead9c66bae0648e92392acfef",
+      "git_status": "tracked-clean",
+      "category": "research_frontend",
+      "research_purpose": "Research Lab UI pages and components",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/src/components/ResearchLabV23Inspector.tsx",
+      "size_bytes": 45432,
+      "sha256": "01fb53a2fba2f3736d0f52b69ede23ae4cd00fe4a4eee5de6efc91f3d65231ca",
+      "git_status": "tracked-clean",
+      "category": "research_frontend",
+      "research_purpose": "Research Lab UI pages and components",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/src/hooks/useAuth.tsx",
+      "size_bytes": 2067,
+      "sha256": "ce7a9c171f197e5ef9843e14311a9c611b5fc86cb6243ef01c0d69814ea7e3ac",
+      "git_status": "tracked-clean",
+      "category": "research_frontend",
+      "research_purpose": "Research Lab UI pages and components",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/src/index.css",
+      "size_bytes": 316,
+      "sha256": "db49911c48fe1989d50f35c964acdf980181a9457e058a7d63e63d8bd9a58e9a",
+      "git_status": "tracked-clean",
+      "category": "research_frontend",
+      "research_purpose": "Research Lab UI pages and components",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/src/layouts/DashboardLayout.tsx",
+      "size_bytes": 3346,
+      "sha256": "4c02d786c69f5164212fae6914a95799580bad34384ca1ddb456308a2170327f",
+      "git_status": "tracked-clean",
+      "category": "research_frontend",
+      "research_purpose": "Research Lab UI pages and components",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "size_bytes": 230,
+      "sha256": "f268dc44f71240012de0cfb1569d8ac906265cccd45eb3a99059c1a663d2f830",
+      "git_status": "tracked-clean",
+      "category": "research_frontend",
+      "research_purpose": "Research Lab UI pages and components",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/src/pages/AdversarialAndInvestigationPages.tsx",
+      "size_bytes": 13552,
+      "sha256": "f6d7f23492fd916254b60f12dcf89fec225ae8cf958d6ac3868c1f1aaad18f93",
+      "git_status": "M",
+      "category": "research_frontend",
+      "research_purpose": "Research Lab UI pages and components",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/src/pages/DetectionAndCorrelationPages.tsx",
+      "size_bytes": 9856,
+      "sha256": "d94e5ff5fc25794b7535452b6beaeaafedbf7850e65410443048db00b26e2584",
+      "git_status": "M",
+      "category": "research_frontend",
+      "research_purpose": "Research Lab UI pages and components",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/src/pages/IngestionPage.tsx",
+      "size_bytes": 5300,
+      "sha256": "30b3a9e42812e2e83f4afaca3bd5dfafe18be1f1f32345a02de0fb6d1a2aec69",
+      "git_status": "tracked-clean",
+      "category": "research_frontend",
+      "research_purpose": "Research Lab UI pages and components",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/src/pages/LogExplorerPage.tsx",
+      "size_bytes": 4476,
+      "sha256": "5c57a1220b182727af2ab0811dbf060b60b90f549fee31d1b4bfd60ed0074064",
+      "git_status": "tracked-clean",
+      "category": "research_frontend",
+      "research_purpose": "Research Lab UI pages and components",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/src/pages/LoginPage.tsx",
+      "size_bytes": 4399,
+      "sha256": "f9498b99c56be11fd4dd4114f62bfc548135252cb0c08207a5593413357c795a",
+      "git_status": "tracked-clean",
+      "category": "research_frontend",
+      "research_purpose": "Research Lab UI pages and components",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/src/pages/OverviewPage.tsx",
+      "size_bytes": 4931,
+      "sha256": "893311de349eb5466eac7ff09649433311b0baa2f1e095f1c0cc1db5501f947d",
+      "git_status": "tracked-clean",
+      "category": "research_frontend",
+      "research_purpose": "Research Lab UI pages and components",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/src/pages/ProvenanceAndDualChannelPages.tsx",
+      "size_bytes": 5792,
+      "sha256": "8f165ce3b84645ad0d97922113b81bd3eb34fdc4b9e1afe9e94af0e326f99cd1",
+      "git_status": "tracked-clean",
+      "category": "research_frontend",
+      "research_purpose": "Research Lab UI pages and components",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/src/pages/ResearchAndAdminPages.tsx",
+      "size_bytes": 24204,
+      "sha256": "8a6708801edbd78760a7586f04a5c2529a9ab33d24f7b7a0e6eac391fb363a0d",
+      "git_status": "M",
+      "category": "research_frontend",
+      "research_purpose": "Research Lab UI pages and components",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/src/services/api.ts",
+      "size_bytes": 1073,
+      "sha256": "2bdf6ba8da8e8fd1515d00548d442cea8fe0c88d015cb3caadd49b6d7419fcc9",
+      "git_status": "tracked-clean",
+      "category": "research_frontend",
+      "research_purpose": "Research Lab UI pages and components",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include",
+      "sensitive": false
+    },
+    {
+      "path": "<out-of-repo-scratch>/run_stage5_benchmark.py",
+      "size_bytes": 16693,
+      "sha256": "15bf248cf03cd287ccb6ca120c64e707bd7df5acd808cf67c6071a81706aa171",
+      "git_status": "out-of-repo",
+      "category": "campaign_orchestration",
+      "research_purpose": "Stage 5.2 25-run benchmark orchestration, bootstrap CIs, and Holm-Bonferroni script (out-of-repo scratch)",
+      "required_for_campaign_reconstruction": true,
+      "inclusion_recommendation": "include_after_review_and_move_to_repo",
+      "sensitive": false
+    },
+    {
+      "path": "<out-of-repo-scratch>/stage5_3_independent_audit.py",
+      "size_bytes": 23158,
+      "sha256": "6ced69960a0bb722e0a5732edf26f3867fac6df1527e4fca355dafe43fecf13e",
+      "git_status": "out-of-repo",
+      "category": "campaign_orchestration",
+      "research_purpose": "Stage 5.3 read-only independent audit script (out-of-repo scratch)",
+      "required_for_campaign_reconstruction": false,
+      "inclusion_recommendation": "include_after_review_and_move_to_repo",
+      "sensitive": false
+    }
+  ],
+  "excluded_items": [
+    {
+      "path": "backend/.venv/",
+      "category": "virtual_environment",
+      "reason": "Local Python virtualenv (rebuild from requirements/lockfile)",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/node_modules/",
+      "category": "node_dependencies",
+      "reason": "Local npm packages (rebuild from package-lock.json)",
+      "sensitive": false
+    },
+    {
+      "path": "frontend/dist/",
+      "category": "build_artifact",
+      "reason": "Compiled Vite bundle (rebuild via npm run build)",
+      "sensitive": false
+    },
+    {
+      "path": "**/__pycache__/, .pytest_cache/",
+      "category": "cache",
+      "reason": "Ephemeral Python/pytest bytecode caches",
+      "sensitive": false
+    },
+    {
+      "path": "test_adv_reg.db",
+      "category": "ephemeral_test_db",
+      "reason": "Test regression SQLite file, not part of Stage 5.2 source",
+      "sensitive": false
+    },
+    {
+      "path": "sentinelx_local.db",
+      "category": "primary_research_db",
+      "reason": "Exclude from general source archive; preserve separately in dedicated immutable research-data/DB backup",
+      "sensitive": true
+    },
+    {
+      "path": "data/integrity_anchors.jsonl",
+      "category": "external_anchor_ledger",
+      "reason": "Exclude from general source archive; preserve separately in dedicated integrity-ledger backup",
+      "sensitive": false
+    },
+    {
+      "path": "data/artifacts/, data/uploads/, data/models/, data/faiss/",
+      "category": "preserved_data_artifacts",
+      "reason": "Exclude from general source archive; preserve in dedicated dataset/artifact backup",
+      "sensitive": false
+    },
+    {
+      "path": ".env (if present at runtime) / runtime env vars",
+      "category": "credentials",
+      "reason": "Contains SECRET_KEY, SENTINELX_INTEGRITY_HMAC_KEY, DB passwords, LLM API keys; NEVER include in source archive",
+      "sensitive": true
+    }
+  ]
+}

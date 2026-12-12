@@ -1,0 +1,28 @@
+{
+  "matrix_shape_train": [
+    149039,
+    152
+  ],
+  "matrix_memory_mb_train": 172.84,
+  "isolation_forest": {
+    "compatible": true,
+    "pred_shape": [
+      100
+    ]
+  },
+  "random_forest": {
+    "compatible": true,
+    "proba_shape": [
+      100,
+      2
+    ]
+  },
+  "one_class_svm": {
+    "compatible": true,
+    "verified_fit_sample": 10000,
+    "full_scale_note": "O(n^2) RBF kernel on 149,039 rows requires ~177 GB kernel matrix if cached; use stratified subsampling or Nystroem+SGDOneClassSVM in Stage 5.7-C.",
+    "pred_shape": [
+      100
+    ]
+  }
+}

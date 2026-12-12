@@ -1,6 +1,7 @@
 import re
 from dataclasses import dataclass, field
 from typing import Any
+from urllib.parse import unquote_plus
 
 from app.provenance.engine import FieldProvenanceDecision, classify_field_provenance
 
@@ -78,8 +79,9 @@ def process_dual_channel(
 
     for fname, text_val in channel_b_texts.items():
         field_hits: list[str] = []
+        decoded_val = unquote_plus(text_val)
         for pattern_name, regex, weight in INJECTION_PATTERNS:
-            if regex.search(text_val):
+            if regex.search(text_val) or (decoded_val != text_val and regex.search(decoded_val)):
                 field_hits.append(pattern_name)
                 max_score = max(max_score, weight)
                 indicators.append(
@@ -87,6 +89,7 @@ def process_dual_channel(
                         "field": fname,
                         "pattern": pattern_name,
                         "severity_weight": weight,
+                        "matched_via": "raw" if regex.search(text_val) else "url_decoded",
                     }
                 )
         safe_refs.append(

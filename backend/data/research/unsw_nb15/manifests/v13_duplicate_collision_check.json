@@ -1,0 +1,9 @@
+{
+  "feature_dim": 152,
+  "train_unique_encoded_vectors": 82625,
+  "test_unique_encoded_vectors": 43697,
+  "cross_partition_unique_encoded_overlap": 2171,
+  "conflicting_binary_groups": 335,
+  "test_rows_in_encoded_overlap": 35255,
+  "test_rows_in_conflicting_binary_groups": 4114
+}
